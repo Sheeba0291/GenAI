@@ -1,0 +1,59 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=cQKAVOmtSsq9Ylesa6J59ADDhVN3OQfpLoU_bRdyWFI-1760548243-1.0.1.1-3qXZ0m4fA3YOQQczOmQH_AriN8Ufumo34G79I7FGws0YULAHov4_SuSQDAL97E5Cb7NShae4GCx6iH5qTUpDk3PntDVexQHYAKxt0UWSp6U' \
+--data '{
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Convert the Userstory Acceptance Criteria into functional Testcases.Mark the Testcase as Automable or Not-Automatable. Give the Testcase in 2 column format where column 1 is for Action and column 2 is for Expected Result. Give only the Testcase. DONT GIVE Reasoning. Application flow for your reference - Login, Navigate to Distribution Orders, L2 Page, Click on Export All button. Acceptance Criteria:\n1) Export All must handle more than 1M records without breaking or failing.\n2) Export results must be broken up into multiple files to overcome excel limitations.\n3) Multiple files must be combined into a single zip file for the user to download from the My Exports page."
+    },
+ {
+      "role": "assistant",
+      "content":"Action - Login to the Symphony Application, Expected Result - User is successfully logged into the application."
+    },
+    {
+      "role": "system",
+      "content":"You are a Test Specialist"
+    }
+  ],
+  "temperature": 0.1
+  
+}'
+
+==================
+
+{
+    "id": "chatcmpl-83c449ce-8ef2-4306-adab-ba1cf3f91b9c",
+    "object": "chat.completion",
+    "created": 1760548243,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "**Testcase 1 – Export All handles >1M records (Automable)**  \n| Action | Expected Result |\n|---|---|\n| Login → Navigate to Distribution Orders → L2 Page → Click **Export All** for a dataset containing >1,000,000 records | Export process starts and completes without error; a status message “Export completed” is displayed. |\n\n**Testcase 2 – Export splits into multiple Excel‑compatible files (Automable)**  \n| Action | Expected Result |\n|---|---|\n| After successful Export All (TC1), navigate to **My Exports** and open the generated export package | One or more .xlsx/.csv files are present, each containing ≤1,048,576 rows (Excel limit); total rows across files equal the source record count. |\n\n**Testcase 3 – Export files are packaged into a single zip (Automable)**  \n| Action | Expected Result |\n|---|---|\n| From **My Exports**, click the download link for the export generated in TC1 | A single .zip file is downloaded; the zip contains all split export files; opening the zip shows the expected number of files and no corruption. |",
+                "reasoning": "The user wants: \"Convert the Userstory Acceptance Criteria into functional Testcases. Mark the Testcase as Automable or Not-Automatable. Give the Testcase in 2 column format where column 1 is for Action and column 2 is for Expected Result. Give only the Testcase. DONT GIVE Reasoning. Application flow for your reference - Login, Navigate to Distribution Orders, L2 Page, Click on Export All button. Acceptance Criteria:\n1) Export All must handle more than 1M records without breaking or failing.\n2) Export results must be broken up into multiple files to overcome excel limitations.\n3) Multiple files must be combined into a single zip file for the user to download from the My Exports page.\"\n\nWe need to produce test cases covering these criteria. Also need to mark each test case as Automable or Not-Automatable. The format: two columns: Action | Expected Result. Probably also include a column for Automable/Not-Automatable? The instruction: \"Mark the Testcase as Automable or Not-Automatable.\" Could be a separate column or maybe prefix. But they said \"Give the Testcase in 2 column format where column 1 is for Action and column 2 is for Expected Result.\" So we need to embed the automable marking perhaps in the test case description? Could add a note before each test case like \"[Automable]\" then the two columns. But they said 2 column format only. Could include the automable marking in the Action column maybe like \"Automable: Action\". But better to list each test case with a label preceding the two columns.\n\nWe need multiple test cases: maybe three test cases covering each acceptance criteria, plus maybe a combined scenario.\n\nTest case 1: Export All with >1M records, ensure process completes without error.\n\nTest case 2: Verify that exported files are split into multiple files (e.g., each <= 1,048,576 rows for Excel).\n\nTest case 3: Verify that the multiple files are zipped into a single zip file and appears on My Exports page for download.\n\nMark automable: likely these can be automated (using test data generation, checking file counts, zip). However handling >1M records may be heavy but can be simulated. Could be automable. So mark as Automable.\n\nThus output: maybe a table like:\n\n| Action | Expected Result |\n|---|---|\n| ... | ... |\n\nBut need to include automable marking. Could add a line before each test case: \"Automable\" then the two columns.\n\nLet's produce something like:\n\n**Testcase 1 – Export All handles >1M records (Automable)**\n\nAction | Expected Result\n--- | ---\nLogin, navigate to Distribution Orders → L2 Page, click **Export All** for a dataset containing >1,000,000 records | Export process starts and completes without error; a status message “Export completed” is displayed.\n\n**Testcase 2 – Export splits into multiple Excel‑compatible files (Automable)**\n\nAction | Expected Result\n--- | ---\nAfter successful Export All (as in TC1), navigate to **My Exports** and open the generated export package | One or more .xlsx/.csv files are present, each containing ≤1,048,576 rows (Excel limit); total rows across files equal the source record count.\n\n**Testcase 3 – Export files are packaged into a single zip (Automable)**\n\nAction | Expected Result\n--- | ---\nFrom **My Exports**, click the download link for the export generated in TC1 | A single .zip file is downloaded; the zip contains all split export files; opening the zip shows the expected number of files and no corruption.\n\nThat respects two columns per test case. Provide only test cases. No reasoning."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.303937955,
+        "prompt_tokens": 247,
+        "prompt_time": 0.087884804,
+        "completion_tokens": 1030,
+        "completion_time": 2.174085586,
+        "total_tokens": 1277,
+        "total_time": 2.26197039
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_3a688838c3",
+    "x_groq": {
+        "id": "req_01k7mdmfenfd1vtbvs764vevzg"
+    },
+    "service_tier": "on_demand"
+}

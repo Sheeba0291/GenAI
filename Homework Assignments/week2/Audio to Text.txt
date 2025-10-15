@@ -1,0 +1,18 @@
+curl --location 'https://api.groq.com/openai/v1/audio/translations' \
+--header 'Content-Type: multipart/form-data' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=cQKAVOmtSsq9Ylesa6J59ADDhVN3OQfpLoU_bRdyWFI-1760548243-1.0.1.1-3qXZ0m4fA3YOQQczOmQH_AriN8Ufumo34G79I7FGws0YULAHov4_SuSQDAL97E5Cb7NShae4GCx6iH5qTUpDk3PntDVexQHYAKxt0UWSp6U' \
+--form 'model="whisper-large-v3"' \
+--form 'file=@"/C:/Users/Karthik/Downloads/sample-4.opus"' \
+--form 'prompt="Convert the audio to Text accurately"'
+
+============
+
+Response
+
+{
+    "text": " Tone 0 Tone",
+    "x_groq": {
+        "id": "req_01k7mdzpxjff0v0ymfefpq6de6"
+    }
+}

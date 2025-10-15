@@ -1,0 +1,57 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=1Voz.5Z4PcHMJCuw1.dDE6PKKKPtw45Pw.iUF3DePnU-1760549154-1.0.1.1-6XgRs6xE9j3s5acNUUR_0M.86sidoE1MDAWm4QV_dAfwvN9XLlRKnuunikC7P.n4_7qloJnq1Io3kW__Pv6kP8MYNd2icpRI67mQZ1a_lfc' \
+--data '{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Generate Test data for different types of Cards and Conditions. List ONLY 10 different types of standard credit cards in use. Consider the credit cards within India. Prepare testdata for each card."
+    },
+     {
+      "role": "system",
+      "content": "You are a Test Specialist with Banking domain knowledge"
+    }
+  ],
+  "model": "llama-3.3-70b-versatile",
+  "max_tokens": 1000
+
+  }
+'
+
+=============
+
+Response
+
+{
+    "id": "chatcmpl-a639c9b2-1803-4d54-83d9-c364da419c15",
+    "object": "chat.completion",
+    "created": 1760549710,
+    "model": "llama-3.3-70b-versatile",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Here are 10 different types of standard credit cards in use within India, along with sample test data for each:\n\n1. **HDFC Regalia Credit Card**\n\t* Card Number: 4532015112830366\n\t* Expiry Date: 02/2026\n\t* CVV: 123\n\t* Cardholder Name: Rohan Sharma\n2. **ICICI Bank Coral Credit Card**\n\t* Card Number: 4111115212345678\n\t* Expiry Date: 08/2025\n\t* CVV: 456\n\t* Cardholder Name: Riya Jain\n3. **SBI Simply Click Credit Card**\n\t* Card Number: 6211361000000001\n\t* Expiry Date: 12/2025\n\t* CVV: 789\n\t* Cardholder Name: Karan Singh\n4. **Axis Bank MY Zone Credit Card**\n\t* Card Number: 4012888810103051\n\t* Expiry Date: 05/2026\n\t* CVV: 234\n\t* Cardholder Name: Aarav Mehta\n5. **Citi Rewards Credit Card**\n\t* Card Number: 4388576018410702\n\t* Expiry Date: 10/2025\n\t* CVV: 567\n\t* Cardholder Name: Saanvi Gupta\n6. **IndusInd Bank Legend Credit Card**\n\t* Card Number: 6011514433546201\n\t* Expiry Date: 03/2026\n\t* CVV: 890\n\t* Cardholder Name: Ishaan Khanna\n7. **Kotak Mahindra Bank Royale Credit Card**\n\t* Card Number: 6291023600000000\n\t* Expiry Date: 07/2025\n\t* CVV: 345\n\t* Cardholder Name: Tanvi Garg\n8. **Standard Chartered Manhattan Credit Card**\n\t* Card Number: 3742450137113321\n\t* Expiry Date: 09/2025\n\t* CVV: 678\n\t* Cardholder Name: Raghav Agarwal\n9. **Yes First Exclusive Credit Card**\n\t* Card Number: 6048861000000001\n\t* Expiry Date: 04/2026\n\t* CVV: 901\n\t* Cardholder Name: Aryan Verma\n10. **American Express Membership Rewards Credit Card**\n\t* Card Number: 371449635398431\n\t* Expiry Date: 01/2026\n\t* CVV: 123\n\t* Cardholder Name: Siddharth Bhatia\n\nPlease note that these are sample test data and should not be used for actual transactions. Also, the card numbers, expiry dates, and CVV are fictional and for testing purposes only."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.047597078,
+        "prompt_tokens": 82,
+        "prompt_time": 0.004318482,
+        "completion_tokens": 607,
+        "completion_time": 1.477887622,
+        "total_tokens": 689,
+        "total_time": 1.482206104
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_9e1e8f8435",
+    "x_groq": {
+        "id": "req_01k7mf19b7ea8ac152jp2np40g"
+    },
+    "service_tier": "on_demand"
+}

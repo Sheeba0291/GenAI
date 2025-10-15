@@ -1,0 +1,60 @@
+curl --location 'https://api.groq.com/openai/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer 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' \
+--header 'Cookie: __cf_bm=1Voz.5Z4PcHMJCuw1.dDE6PKKKPtw45Pw.iUF3DePnU-1760549154-1.0.1.1-6XgRs6xE9j3s5acNUUR_0M.86sidoE1MDAWm4QV_dAfwvN9XLlRKnuunikC7P.n4_7qloJnq1Io3kW__Pv6kP8MYNd2icpRI67mQZ1a_lfc' \
+--data '{
+  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "In the image provided, extract and show only the text displayed"
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "https://shifu.hotstarext.com/SOURCE/VOD/cd-2025-08-29/PKLEveryday_Web-025dd6fe-6750-407c-a170-826fd089bed0.jpg"
+                    }
+                }
+            ]
+        }
+    ],
+    "temperature":0.01
+}'
+
+==================
+
+{
+    "id": "chatcmpl-0e583f2b-7ee5-4043-98c0-dcad2f426bf7",
+    "object": "chat.completion",
+    "created": 1760549212,
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "The text displayed in the image is:\n\nPro Kabaddi League\nEVERY DAY\n7:30PM ONWARDS"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "queue_time": 0.149798305,
+        "prompt_tokens": 2346,
+        "prompt_time": 0.074710754,
+        "completion_tokens": 26,
+        "completion_time": 0.058845629,
+        "total_tokens": 2372,
+        "total_time": 0.133556383
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_5d3e4e58e1",
+    "x_groq": {
+        "id": "req_01k7mej3kge4brww9c33739ygy"
+    },
+    "service_tier": "on_demand"
+}
